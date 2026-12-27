@@ -2,7 +2,7 @@
   "mcpServers": {
     "pinepaper-cloud": {
       "type": "http",
-      "url": "https://cloud.pinepaper.studio/mcp"
+      "url": "https://cloud.pinepaper.studio/mcp/v1"
     }
   }
 }

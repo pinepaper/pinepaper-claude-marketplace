@@ -2,11 +2,15 @@
   "name": "pinepaper-cloud",
   "displayName": "PinePaper Cloud",
   "description": "Create animations, motion graphics, short films and posters by describing them, rendered to MP4, GIF, WebM, SVG, PNG or PDF by PinePaper Cloud.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "author": { "name": "PinePaper Studio", "url": "https://pinepaper.studio" },
   "homepage": "https://cloud.pinepaper.studio",
+  "repository": "https://github.com/pinepaper/pinepaper-claude-marketplace",
+  "documentationUrl": "https://cloud.pinepaper.studio/docs",
+  "supportUrl": "https://cloud.pinepaper.studio/contact",
   "privacyPolicyUrl": "https://cloud.pinepaper.studio/privacy",
+  "termsOfServiceUrl": "https://cloud.pinepaper.studio/terms",
   "keywords": ["animation", "motion-graphics", "video", "svg", "kinetic-typography", "mcp"]
 }

@@ -18,14 +18,18 @@ so and offer another way to make it.
 
 ## Workflow
 
+Most building calls cost $0.001 each, and renders cost more. Before the first paid call in a
+conversation, tell the user that PinePaper Cloud uses their credits. `pinepaper_help`,
+`pinepaper_estimate` and `pinepaper_render_status` are free.
+
 1. **Start clean.** `pinepaper_agent_start_job` with a `canvasPreset` clears and sizes the canvas.
-2. **Set the brand, if there is one.** Call `pinepaper_brand_kit` before making anything, because
-   later items inherit it.
+2. **Set the brand, if there is one.** Call `pinepaper_brand_kit` with `action: "set"` before
+   making anything, because later items inherit it.
 3. **Build with the highest-level tool that fits**, from the table below. Use basic shapes only to
    join things up.
 4. **Render a draft.** `pinepaper_render` with `exportProfile: { format, resolution,
    durationSeconds, fps, quality: "draft" }` and `source: { model, prompt }`, which every render
-   needs. Without `exportProfile` you get a PNG still.
+   needs. Drafts are free for the first 20 a day. Without `exportProfile` you get a PNG still.
 5. **Wait, then look.** Call `pinepaper_render_status` until it is done. For video, open the contact
    sheet and check that it moves, text is readable and nothing is cut off. Fix problems and draft again.
 6. **Quote, then render the final.** `pinepaper_estimate` is free and gives the exact price. Tell the

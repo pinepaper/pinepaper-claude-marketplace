@@ -18,9 +18,10 @@ accounts [join a waitlist](https://cloud.pinepaper.studio/waitlist).
 
 ## What it costs
 
-Final renders use prepaid credits. For example, a 10 second 1080p MP4 at 30 fps is 10 credits
-($0.15 at list price). Watermarked drafts are free for the first 20 each day. Claude can quote the
-exact price before rendering. See [pricing](https://cloud.pinepaper.studio/pricing) for current rates.
+PinePaper Cloud uses prepaid credits. Most building steps cost $0.001 each. Final renders cost more:
+for example, a 10 second 1080p MP4 at 30 fps is $0.15 at list price. Watermarked drafts are free for
+the first 20 each day. Claude can quote a render's exact price first. See
+[pricing](https://cloud.pinepaper.studio/pricing) for current rates.
 
 ## What it sends
 

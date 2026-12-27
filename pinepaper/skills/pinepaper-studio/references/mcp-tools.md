@@ -1,6 +1,8 @@
 # PinePaper MCP Tools Reference
 
-The `pinepaper-dev` MCP server exposes 120+ tools (prefixed `pinepaper_` / `pinepaper_agent_`).
+The PinePaper MCP server has more than 180 tools (prefixed `pinepaper_` / `pinepaper_agent_`) but lists
+only a few at first. Call `pinepaper_set_toolkit({"toolkit":"full"})` to list the rest. For a finished
+video or picture, use `pinepaper_draw`; the workflow below is for editable scenes.
 This file is grounded in the **live tool schemas** — use these exact names and shapes.
 
 ## Creating items (the shape, not `createItem`)
@@ -28,7 +30,7 @@ Every operation executes immediately on the connected browser canvas. **Calling 
 twice DOUBLES every item.** One `start_job`, one `batch_execute`, one `end_job`. To change things:
 use `modify`/`delete` operations, or start a NEW job with `clearCanvas:true`.
 
-## `batch_execute` — the 12 operation types (in order)
+## `batch_execute` — the main operation types (in order)
 
 Each entry in `operations[]` has a `type` plus type-specific fields. Order matters:
 
@@ -142,10 +144,9 @@ SVG). **When the user says "video", use `format:"mp4"`.** `framing:"camera"` ren
 `pinepaper_export_svg`, `pinepaper_export_widget` (pp: ontology JSON),
 `pinepaper_export_widget_html` (self-contained embeddable HTML).
 
-## Error handling & a known conflict
+## Error handling
 
 If a tool or export fails, **report the real error** — do not silently fall back to HTML/CSS, a
 React component, or another library; those are not PinePaper outputs, and don't retry an export in
-a different format on failure. Note: the **`frontend-design` plugin** pushes agents toward HTML/CSS
-pages, which conflicts with PinePaper; if generations keep coming out as HTML, suggest the user
-disable that plugin.
+a different format on failure. If PinePaper can't
+do the job, say so and let the user choose the alternative.

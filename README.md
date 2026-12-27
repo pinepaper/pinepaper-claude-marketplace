@@ -12,16 +12,15 @@ PinePaper's design knowledge graph (the `pp:` ontology).
 
 **Claude Code (CLI):**
 ```
-/plugin marketplace add pinepaper/pinepaper-claude-marketplace
-/plugin install pinepaper
+/plugin install pinepaper --marketplace pinepaper/pinepaper-claude-marketplace
 ```
 
-**claude.ai (desktop):** Settings → Connectors → **Add marketplace** → paste
+**claude.ai (desktop):** **Customize → Plugins**, add a marketplace, then paste
 `https://github.com/pinepaper/pinepaper-claude-marketplace`, then install **pinepaper**.
 
-The plugin bundles an MCP connector (`.mcp.json` runs `npx -y @pinepaper.studio/mcp-server`)
+The plugin bundles an MCP connector (`.mcp.json` runs `npx -y @pinepaper.studio/mcp-server@1.7.15`)
 and the `pinepaper-studio` skill (procedural knowledge + the design-KG reference).
-You need [Node.js](https://nodejs.org) for the MCP server to launch.
+You need [Node.js](https://nodejs.org) 22.13 or later for the MCP server to launch.
 
 ## What's here
 

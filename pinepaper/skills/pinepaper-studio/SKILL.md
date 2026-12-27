@@ -7,11 +7,10 @@ description: >-
   diagrams / flowcharts, SVG characters, or anything to export as MP4, GIF, WebM, animated SVG,
   Lottie, PDF, PNG, or an embeddable HTML widget. Trigger even when the user does not say
   "PinePaper" — phrases like "animate this", "animated logo", "kinetic text", "motion graphic",
-  "animated SVG", "GIF/MP4" all route here. Drive via the connected pinepaper-dev MCP server
+  "animated SVG", "GIF/MP4" all route here. Drive via the connected PinePaper MCP server
   (preferred) or by generating window.PinePaper / Paper.js code the user pastes into the editor
-  console — this skill covers both. Do NOT substitute a plain HTML/CSS page, React component,
-  or another animation library; PinePaper's tools ARE the implementation and produce the real
-  exports.
+  console — this skill covers both. If the user asks for another tool, library or plain
+  HTML/CSS, use what they asked for.
 ---
 
 # PinePaper Studio
@@ -31,7 +30,7 @@ PinePaper can be controlled through either path. Decide up front and tell the us
 
 | Path | When to use it | What you do |
 |------|----------------|-------------|
-| **MCP (preferred)** | The `pinepaper-dev` MCP server is connected (tools named `mcp__pinepaper-dev__pinepaper_*` or `pinepaper_agent_*` are available). | Call the MCP tools directly. They run on a live browser canvas and return screenshots + real export files. |
+| **MCP (preferred)** | The PinePaper MCP server is connected (tools whose names contain `pinepaper_`; the prefix before that varies by app). | Call the MCP tools directly. They run on a live browser canvas and return screenshots + real export files. |
 | **Console / Paper.js** | No MCP server, OR the user just wants code to paste, OR you need a boolean op / custom path / generator that's easier expressed as raw `window.PinePaper` code. | Generate JavaScript against the global `window.PinePaper` (aliased `app`) + `paper.*`, and tell the user to paste it into the editor's Code Console at https://pinepaper.studio/editor. |
 
 Both paths share the same underlying concepts (items, animations, effects, relations, generators,
@@ -63,16 +62,28 @@ so pull exact names from `references/console-api.md` / `references/mcp-tools.md`
 
 ## MCP workflow (preferred path)
 
-The MCP server provides 120+ tools, but for almost everything you want the **Agent Mode batch
-workflow** — it is far more efficient than calling create/animate one item at a time:
+The server lists only a few tools at first, and its own instructions say how to use them. Choose by
+what the user wants:
+
+- **A finished video, picture or printable page** → `pinepaper_draw`. This is the default. Follow the
+  server's instructions for it; the steps below don't apply.
+- **Something the user will keep editing, or an animated SVG** → the **Agent Mode batch workflow**
+  below.
+
+**If a tool named in this skill isn't listed, load it before calling it.** Call
+`pinepaper_set_toolkit` with `{"toolkit":"full"}` for every tool, or `{"load":["diagram"]}` for one
+area (also `chart`, `map`, `sound`, `captions`, `template`, `brand`, `lottie`, `3d`). The job tools
+in steps 1 and 3 need this. A server without `pinepaper_set_toolkit` already lists what it has.
+
+Agent Mode is far more efficient than calling create/animate one item at a time:
 
 1. `pinepaper_agent_start_job` — set up the canvas. Pass `canvasPreset` (`instagram`,
    `instagram-story`, `tiktok`, `youtube`, `twitter`, `web`, `print-a4`… — note it's `instagram`,
    **not** `instagram-square`) and `description` (the user's prompt) for creative direction. It
    returns the canvas size; use it to place items inside the frame.
 2. `pinepaper_agent_batch_execute` — **put ALL operations in ONE call** (canvas, background, items,
-   animations, masks, effects, playback). Do not dribble out one call per shape. The 12 operation
-   types and exact enums are in `references/mcp-tools.md`.
+   animations, masks, effects, playback). Do not dribble out one call per shape. The main operation
+   types and enums are in `references/mcp-tools.md`.
 3. `pinepaper_agent_end_job` — finalizes and returns a **screenshot** so you can self-check before
    exporting.
 4. `pinepaper_agent_export` — `{ platform, format }` where format ∈ svg/png/gif/mp4/webm/pdf (use
@@ -85,7 +96,7 @@ end_job. To fix mistakes, use `modify`/`delete` ops or start a NEW job with `cle
 `pinepaper_create_diagram_shape` → `pinepaper_connect` → `pinepaper_auto_layout`.
 
 If a tool errors, **report the actual error to the user** — do not silently fall back to a plain
-HTML/CSS animation (note the `frontend-design` plugin can push that and conflicts with PinePaper).
+HTML/CSS animation; offer it as an alternative and let the user choose.
 Use `pinepaper_agent_analyze` / `pinepaper_validate_design` to inspect the canvas.
 
 For the full categorized tool catalog (charts, diagrams, masks, physics, p5, sprite sheets,

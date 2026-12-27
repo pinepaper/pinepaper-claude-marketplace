@@ -1,12 +1,20 @@
 {
   "name": "pinepaper-marketplace",
   "description": "PinePaper Studio plugins for Claude: animation, motion graphics and editable vector art.",
-  "owner": { "name": "PinePaper Studio", "url": "https://pinepaper.studio" },
+  "owner": {
+    "name": "PinePaper Studio",
+    "url": "https://pinepaper.studio"
+  },
   "plugins": [
     {
       "name": "pinepaper",
       "source": "./pinepaper",
       "description": "Create animations, motion graphics, and vector micro-interactions with PinePaper Studio via natural language."
+    },
+    {
+      "name": "pinepaper-cloud",
+      "source": "./pinepaper-cloud",
+      "description": "Create animations, short films and graphics rendered by PinePaper Cloud. Needs a Cloud account; nothing runs on your computer."
     }
   ]
 }

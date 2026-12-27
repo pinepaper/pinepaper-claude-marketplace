@@ -29,4 +29,9 @@ You need [Node.js](https://nodejs.org) 22.13 or later for the MCP server to laun
   `pinepaper-studio` skill (`SKILL.md` + `references/`, including `design-kg.md`,
   the agent-facing projection of the ontology).
 
+- `pinepaper-cloud/` — the `pinepaper-cloud` plugin: a skill plus the hosted PinePaper Cloud
+  connector. It runs nothing on your computer and needs a
+  [PinePaper Cloud](https://cloud.pinepaper.studio) account. Install it instead of `pinepaper`, not
+  alongside it: `/plugin install pinepaper-cloud --marketplace pinepaper/pinepaper-claude-marketplace`
+
 Full guide: https://pinepaper.studio/api/guides/skills

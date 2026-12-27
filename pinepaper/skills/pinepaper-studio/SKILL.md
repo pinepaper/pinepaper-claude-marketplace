@@ -7,11 +7,10 @@ description: >-
   diagrams / flowcharts, SVG characters, or anything to export as MP4, GIF, WebM, animated SVG,
   Lottie, PDF, PNG, or an embeddable HTML widget. Trigger even when the user does not say
   "PinePaper" — phrases like "animate this", "animated logo", "kinetic text", "motion graphic",
-  "animated SVG", "GIF/MP4" all route here. Drive via the connected pinepaper-dev MCP server
+  "animated SVG", "GIF/MP4" all route here. Drive via the connected PinePaper MCP server
   (preferred) or by generating window.PinePaper / Paper.js code the user pastes into the editor
-  console — this skill covers both. Do NOT substitute a plain HTML/CSS page, React component,
-  or another animation library; PinePaper's tools ARE the implementation and produce the real
-  exports.
+  console — this skill covers both. If the user asks for another tool, library or plain
+  HTML/CSS, use what they asked for.
 ---
 
 # PinePaper Studio
@@ -31,7 +30,7 @@ PinePaper can be controlled through either path. Decide up front and tell the us
 
 | Path | When to use it | What you do |
 |------|----------------|-------------|
-| **MCP (preferred)** | The `pinepaper-dev` MCP server is connected (tools named `mcp__pinepaper-dev__pinepaper_*` or `pinepaper_agent_*` are available). | Call the MCP tools directly. They run on a live browser canvas and return screenshots + real export files. |
+| **MCP (preferred)** | The PinePaper MCP server is connected (tools whose names contain `pinepaper_`; the prefix before that varies by app). | Call the MCP tools directly. They run on a live browser canvas and return screenshots + real export files. |
 | **Console / Paper.js** | No MCP server, OR the user just wants code to paste, OR you need a boolean op / custom path / generator that's easier expressed as raw `window.PinePaper` code. | Generate JavaScript against the global `window.PinePaper` (aliased `app`) + `paper.*`, and tell the user to paste it into the editor's Code Console at https://pinepaper.studio/editor. |
 
 Both paths share the same underlying concepts (items, animations, effects, relations, generators,
@@ -85,7 +84,7 @@ end_job. To fix mistakes, use `modify`/`delete` ops or start a NEW job with `cle
 `pinepaper_create_diagram_shape` → `pinepaper_connect` → `pinepaper_auto_layout`.
 
 If a tool errors, **report the actual error to the user** — do not silently fall back to a plain
-HTML/CSS animation (note the `frontend-design` plugin can push that and conflicts with PinePaper).
+HTML/CSS animation; offer it as an alternative and let the user choose.
 Use `pinepaper_agent_analyze` / `pinepaper_validate_design` to inspect the canvas.
 
 For the full categorized tool catalog (charts, diagrams, masks, physics, p5, sprite sheets,

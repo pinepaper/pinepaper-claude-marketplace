@@ -2,7 +2,7 @@
   "mcpServers": {
     "pinepaper": {
       "command": "npx",
-      "args": ["-y", "@pinepaper.studio/mcp-server"]
+      "args": ["-y", "@pinepaper.studio/mcp-server@1.7.15"]
     }
   }
 }

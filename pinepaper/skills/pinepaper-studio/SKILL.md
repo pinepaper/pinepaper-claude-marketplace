@@ -62,16 +62,28 @@ so pull exact names from `references/console-api.md` / `references/mcp-tools.md`
 
 ## MCP workflow (preferred path)
 
-The MCP server provides 120+ tools, but for almost everything you want the **Agent Mode batch
-workflow** — it is far more efficient than calling create/animate one item at a time:
+The server lists only a few tools at first, and its own instructions say how to use them. Choose by
+what the user wants:
+
+- **A finished video, picture or printable page** → `pinepaper_draw`. This is the default. Follow the
+  server's instructions for it; the steps below don't apply.
+- **Something the user will keep editing, or an animated SVG** → the **Agent Mode batch workflow**
+  below.
+
+**If a tool named in this skill isn't listed, load it before calling it.** Call
+`pinepaper_set_toolkit` with `{"toolkit":"full"}` for every tool, or `{"load":["diagram"]}` for one
+area (also `chart`, `map`, `sound`, `captions`, `template`, `brand`, `lottie`, `3d`). The job tools
+in steps 1 and 3 need this. A server without `pinepaper_set_toolkit` already lists what it has.
+
+Agent Mode is far more efficient than calling create/animate one item at a time:
 
 1. `pinepaper_agent_start_job` — set up the canvas. Pass `canvasPreset` (`instagram`,
    `instagram-story`, `tiktok`, `youtube`, `twitter`, `web`, `print-a4`… — note it's `instagram`,
    **not** `instagram-square`) and `description` (the user's prompt) for creative direction. It
    returns the canvas size; use it to place items inside the frame.
 2. `pinepaper_agent_batch_execute` — **put ALL operations in ONE call** (canvas, background, items,
-   animations, masks, effects, playback). Do not dribble out one call per shape. The 12 operation
-   types and exact enums are in `references/mcp-tools.md`.
+   animations, masks, effects, playback). Do not dribble out one call per shape. The main operation
+   types and enums are in `references/mcp-tools.md`.
 3. `pinepaper_agent_end_job` — finalizes and returns a **screenshot** so you can self-check before
    exporting.
 4. `pinepaper_agent_export` — `{ platform, format }` where format ∈ svg/png/gif/mp4/webm/pdf (use

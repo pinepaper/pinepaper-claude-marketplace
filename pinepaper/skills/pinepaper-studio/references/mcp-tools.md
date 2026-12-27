@@ -1,6 +1,8 @@
 # PinePaper MCP Tools Reference
 
-The PinePaper MCP server exposes 120+ tools (prefixed `pinepaper_` / `pinepaper_agent_`).
+The PinePaper MCP server has more than 180 tools (prefixed `pinepaper_` / `pinepaper_agent_`) but lists
+only a few at first. Call `pinepaper_set_toolkit({"toolkit":"full"})` to list the rest. For a finished
+video or picture, use `pinepaper_draw`; the workflow below is for editable scenes.
 This file is grounded in the **live tool schemas** — use these exact names and shapes.
 
 ## Creating items (the shape, not `createItem`)
@@ -28,7 +30,7 @@ Every operation executes immediately on the connected browser canvas. **Calling 
 twice DOUBLES every item.** One `start_job`, one `batch_execute`, one `end_job`. To change things:
 use `modify`/`delete` operations, or start a NEW job with `clearCanvas:true`.
 
-## `batch_execute` — the 12 operation types (in order)
+## `batch_execute` — the main operation types (in order)
 
 Each entry in `operations[]` has a `type` plus type-specific fields. Order matters:
 

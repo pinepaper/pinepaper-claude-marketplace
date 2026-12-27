@@ -30,6 +30,10 @@ Your descriptions, the designs Claude builds, and any images or audio you ask it
 the brief and the name of the AI model in the file's provenance information. The plugin contains no
 scripts or hooks and connects to no other server.
 
+PinePaper Cloud passes some requests to outside providers, such as AI models and voice services. The
+[PinePaper Cloud privacy policy](https://cloud.pinepaper.studio/privacy) lists them, what each one
+receives and how long data is kept.
+
 ## Prefer to render on your own computer?
 
 The free, open source [PinePaper MCP server](https://github.com/pinepaper/mcp-server) does that and
